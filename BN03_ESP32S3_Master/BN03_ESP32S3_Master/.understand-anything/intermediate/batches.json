@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 19,
+  "totalBatches": 1,
+  "exportsByPath": {
+    "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp": [
+      "BLE_gamepad_initialize",
+      "onConnect",
+      "onDisconnect",
+      "connectToServer",
+      "onResult",
+      "BLE_gamepad_getStart"
+    ],
+    "src/bsp/bsp_BLE_gamepad/BLE_gamepad.h": [],
+    "src/bsp/bsp_gamepad/gamepad.cpp": [
+      "Initialize",
+      "start_transfer",
+      "onReceive"
+    ],
+    "src/bsp/bsp_gamepad/gamepad.h": [],
+    "src/bsp/bsp_main.cpp": [
+      "onTimer",
+      "bsp_initialize",
+      "bsp_car_move_forward",
+      "bsp_car_move_backward",
+      "bsp_car_stop",
+      "bsp_car_turn_left",
+      "bsp_car_turn_right",
+      "bsp_control_mode",
+      "bsp_gamepad_control_mode",
+      "bsp_ble_gamepad_control_mode",
+      "bsp_line_detect_mode",
+      "bsp_cling_to_obstacle_mode",
+      "bsp_detect_obstacle_mode",
+      "bsp_main"
+    ],
+    "src/bsp/bsp_main.h": [],
+    "src/bsp/bsp_master/master.cpp": [
+      "beginI2C",
+      "beginI2C",
+      "beginUART",
+      "I2CrequestFrom",
+      "I2CsendTo",
+      "I2CsendStr",
+      "UARTavailable",
+      "UARTsend",
+      "UARTread"
+    ],
+    "src/bsp/bsp_master/master.h": [],
+    "src/bsp/bsp_motor/encoder.cpp": [
+      "Encoder",
+      "Encoder::encoder_pulse",
+      "initialize",
+      "attachSingle",
+      "attachHalf",
+      "attachFull",
+      "RPM"
+    ],
+    "src/bsp/bsp_motor/encoder.h": [],
+    "src/bsp/bsp_motor/motor.cpp": [
+      "Motor",
+      "initialize",
+      "set_output",
+      "control"
+    ],
+    "src/bsp/bsp_motor/motor.h": [],
+    "src/bsp/bsp_motor/pid.cpp": [
+      "PID_Compute"
+    ],
+    "src/bsp/bsp_motor/pid.h": [],
+    "src/bsp/bsp_periph_ob/bsp_periph.cpp": [
+      "Periph_Initialize",
+      "Servo_SetAngle",
+      "OutputControlRGB",
+      "SetRGBColor",
+      "Buzzer_On",
+      "Get_IR_Code"
+    ],
+    "src/bsp/bsp_periph_ob/bsp_periph.h": [],
+    "src/bsp/mode_config.h": [],
+    "src/main.cpp": [
+      "setup",
+      "loop"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "platformio.ini",
+          "language": "INI",
+          "sizeLines": 17,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+          "language": "C++",
+          "sizeLines": 174,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.h",
+          "language": "C++",
+          "sizeLines": 32,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_gamepad/gamepad.cpp",
+          "language": "C++",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_gamepad/gamepad.h",
+          "language": "C++",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_main.cpp",
+          "language": "C++",
+          "sizeLines": 560,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_main.h",
+          "language": "C++",
+          "sizeLines": 55,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_master/master.cpp",
+          "language": "C++",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_master/master.h",
+          "language": "C++",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/encoder.cpp",
+          "language": "C++",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/encoder.h",
+          "language": "C++",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/motor.cpp",
+          "language": "C++",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/motor.h",
+          "language": "C++",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/pid.cpp",
+          "language": "C++",
+          "sizeLines": 16,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_motor/pid.h",
+          "language": "C++",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+          "language": "C++",
+          "sizeLines": 160,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/bsp_periph_ob/bsp_periph.h",
+          "language": "C++",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/bsp/mode_config.h",
+          "language": "C++",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main.cpp",
+          "language": "C++",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "platformio.ini": [],
+        "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp": [
+          "BLE_gamepad.h"
+        ],
+        "src/bsp/bsp_BLE_gamepad/BLE_gamepad.h": [],
+        "src/bsp/bsp_gamepad/gamepad.cpp": [
+          "gamepad.h",
+          "Arduino.h"
+        ],
+        "src/bsp/bsp_gamepad/gamepad.h": [],
+        "src/bsp/bsp_main.cpp": [
+          "bsp_main.h",
+          "Arduino.h",
+          "NewPing.h",
+          "mode_config.h"
+        ],
+        "src/bsp/bsp_main.h": [
+          "bsp_motor/motor.h",
+          "bsp_motor/encoder.h",
+          "bsp_motor/pid.h",
+          "bsp_periph_ob/bsp_periph.h",
+          "bsp_master/master.h",
+          "bsp_gamepad/gamepad.h",
+          "bsp_BLE_gamepad/BLE_gamepad.h"
+        ],
+        "src/bsp/bsp_master/master.cpp": [
+          "master.h",
+          "Arduino.h"
+        ],
+        "src/bsp/bsp_master/master.h": [],
+        "src/bsp/bsp_motor/encoder.cpp": [
+          "encoder.h"
+        ],
+        "src/bsp/bsp_motor/encoder.h": [],
+        "src/bsp/bsp_motor/motor.cpp": [
+          "motor.h"
+        ],
+        "src/bsp/bsp_motor/motor.h": [],
+        "src/bsp/bsp_motor/pid.cpp": [
+          "pid.h"
+        ],
+        "src/bsp/bsp_motor/pid.h": [],
+        "src/bsp/bsp_periph_ob/bsp_periph.cpp": [
+          "bsp_periph.h"
+        ],
+        "src/bsp/bsp_periph_ob/bsp_periph.h": [],
+        "src/bsp/mode_config.h": [],
+        "src/main.cpp": [
+          "Arduino.h",
+          "bsp/bsp_main.h"
+        ]
+      },
+      "neighborMap": {}
+    }
+  ]
+}

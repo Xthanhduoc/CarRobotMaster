@@ -1,0 +1,42 @@
+{
+  "projectName": "ESP32 S3 Robot Car Master Controller (BN03)",
+  "projectDescription": "Arduino-based master controller firmware for a 4-wheel Mecanum wheel robot car using ESP32-S3, featuring motor control with PID regulation, encoder feedback, gamepad/BLE/IR remote control, ultrasonic obstacle detection, servo control, and WS2812B RGB LED integration.",
+  "languages": ["C++", "INI"],
+  "frameworks": ["Arduino", "ESP32", "ESP32Servo", "EspUsbHost", "NewPing", "PlatformIO"],
+  "files": [
+    {"path": "platformio.ini", "language": "INI", "sizeLines": 17, "fileCategory": "config"},
+    {"path": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp", "language": "C++", "sizeLines": 174, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.h", "language": "C++", "sizeLines": 32, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_gamepad/gamepad.cpp", "language": "C++", "sizeLines": 75, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_gamepad/gamepad.h", "language": "C++", "sizeLines": 62, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_main.cpp", "language": "C++", "sizeLines": 560, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_main.h", "language": "C++", "sizeLines": 55, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_master/master.cpp", "language": "C++", "sizeLines": 69, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_master/master.h", "language": "C++", "sizeLines": 21, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/encoder.cpp", "language": "C++", "sizeLines": 75, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/encoder.h", "language": "C++", "sizeLines": 22, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/motor.cpp", "language": "C++", "sizeLines": 45, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/motor.h", "language": "C++", "sizeLines": 28, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/pid.cpp", "language": "C++", "sizeLines": 16, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_motor/pid.h", "language": "C++", "sizeLines": 21, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_periph_ob/bsp_periph.cpp", "language": "C++", "sizeLines": 160, "fileCategory": "code"},
+    {"path": "src/bsp/bsp_periph_ob/bsp_periph.h", "language": "C++", "sizeLines": 64, "fileCategory": "code"},
+    {"path": "src/bsp/mode_config.h", "language": "C++", "sizeLines": 11, "fileCategory": "code"},
+    {"path": "src/main.cpp", "language": "C++", "sizeLines": 10, "fileCategory": "code"}
+  ],
+  "complexityEstimate": "medium",
+  "totalFiles": 19,
+  "filteredByIgnore": 0,
+  "importMap": {
+    "src/main.cpp": ["Arduino.h", "bsp/bsp_main.h"],
+    "src/bsp/bsp_main.cpp": ["bsp_main.h", "Arduino.h", "NewPing.h", "mode_config.h"],
+    "src/bsp/bsp_main.h": ["bsp_motor/motor.h", "bsp_motor/encoder.h", "bsp_motor/pid.h", "bsp_periph_ob/bsp_periph.h", "bsp_master/master.h", "bsp_gamepad/gamepad.h", "bsp_BLE_gamepad/BLE_gamepad.h"],
+    "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp": ["BLE_gamepad.h"],
+    "src/bsp/bsp_gamepad/gamepad.cpp": ["gamepad.h", "Arduino.h"],
+    "src/bsp/bsp_master/master.cpp": ["master.h", "Arduino.h"],
+    "src/bsp/bsp_motor/encoder.cpp": ["encoder.h"],
+    "src/bsp/bsp_motor/motor.cpp": ["motor.h"],
+    "src/bsp/bsp_motor/pid.cpp": ["pid.h"],
+    "src/bsp/bsp_periph_ob/bsp_periph.cpp": ["bsp_periph.h"]
+  }
+}

@@ -1,0 +1,1234 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/main.cpp",
+      "type": "file",
+      "name": "main.cpp",
+      "filePath": "src/main.cpp",
+      "summary": "Arduino entry point for ESP32 S3 robot car main controller, initializes BSP and executes main loop",
+      "tags": ["entry-point", "arduino", "esp32", "initialization"],
+      "complexity": "simple",
+      "lineCount": 11
+    },
+    {
+      "id": "function:src/main.cpp:setup",
+      "type": "function",
+      "name": "setup",
+      "filePath": "src/main.cpp",
+      "summary": "Arduino setup function that initializes board support package and peripherals",
+      "tags": ["initialization", "arduino"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/main.cpp:loop",
+      "type": "function",
+      "name": "loop",
+      "filePath": "src/main.cpp",
+      "summary": "Arduino main loop function that repeatedly executes BSP main control routine",
+      "tags": ["main-loop", "control"],
+      "complexity": "simple",
+      "lineCount": 3
+    },
+    {
+      "id": "file:src/bsp/bsp_main.h",
+      "type": "file",
+      "name": "bsp_main.h",
+      "filePath": "src/bsp/bsp_main.h",
+      "summary": "Board support package header with hardware pin definitions and function declarations for robot car control",
+      "tags": ["bsp", "configuration", "headers"],
+      "complexity": "simple",
+      "lineCount": 56
+    },
+    {
+      "id": "function:src/bsp/bsp_main.h:bsp_initialize",
+      "type": "function",
+      "name": "bsp_initialize",
+      "filePath": "src/bsp/bsp_main.h",
+      "summary": "Initialize all board support components including motors, encoders, gamepad, and peripherals",
+      "tags": ["initialization", "bsp"],
+      "complexity": "simple",
+      "lineCount": 1
+    },
+    {
+      "id": "function:src/bsp/bsp_main.h:bsp_main",
+      "type": "function",
+      "name": "bsp_main",
+      "filePath": "src/bsp/bsp_main.h",
+      "summary": "Main BSP control loop that handles gamepad input, motor control, and mode switching",
+      "tags": ["control-loop", "bsp", "gamepad"],
+      "complexity": "simple",
+      "lineCount": 1
+    },
+    {
+      "id": "file:src/bsp/bsp_main.cpp",
+      "type": "file",
+      "name": "bsp_main.cpp",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Board support package implementation with motor control logic, gamepad handling, and obstacle detection modes",
+      "tags": ["bsp", "motor-control", "gamepad", "obstacle-detection"],
+      "complexity": "complex",
+      "lineCount": 561
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:IRAM_ATTR onTimer",
+      "type": "function",
+      "name": "IRAM_ATTR onTimer",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "ISR timer handler for semaphore-based task synchronization in real-time mode",
+      "tags": ["isr", "timer", "real-time"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:Task_PID_Compute",
+      "type": "function",
+      "name": "Task_PID_Compute",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "RTOS task for computing motor speed feedback using PID control algorithm",
+      "tags": ["pid-control", "encoder-feedback", "rtos"],
+      "complexity": "moderate",
+      "lineCount": 27
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "type": "function",
+      "name": "bsp_initialize",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Initialize all hardware components including motors, encoders, I2C, UART, gamepad, and peripherals",
+      "tags": ["initialization", "hardware-setup"],
+      "complexity": "moderate",
+      "lineCount": 44
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_move_forward",
+      "type": "function",
+      "name": "bsp_car_move_forward",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Command all motors to move robot forward with specified PWM pulse values",
+      "tags": ["motor-control", "movement"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_move_backward",
+      "type": "function",
+      "name": "bsp_car_move_backward",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Command all motors to move robot backward with specified PWM pulse values",
+      "tags": ["motor-control", "movement"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_stop",
+      "type": "function",
+      "name": "bsp_car_stop",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Stop all motors immediately",
+      "tags": ["motor-control", "stop"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_turn_left",
+      "type": "function",
+      "name": "bsp_car_turn_left",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Turn robot left by driving left motors backward and right motors forward",
+      "tags": ["motor-control", "turning"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_turn_right",
+      "type": "function",
+      "name": "bsp_car_turn_right",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Turn robot right by driving left motors forward and right motors backward",
+      "tags": ["motor-control", "turning"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_strafe_left",
+      "type": "function",
+      "name": "bsp_car_strafe_left",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Strafe robot left using Mecanum wheel configuration",
+      "tags": ["motor-control", "mecanum-wheels", "movement"],
+      "complexity": "simple",
+      "lineCount": 6
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_strafe_right",
+      "type": "function",
+      "name": "bsp_car_strafe_right",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Strafe robot right using Mecanum wheel configuration",
+      "tags": ["motor-control", "mecanum-wheels", "movement"],
+      "complexity": "simple",
+      "lineCount": 6
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_diagonal_forward_left",
+      "type": "function",
+      "name": "bsp_car_diagonal_forward_left",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Move robot diagonally forward-left using selective motor control",
+      "tags": ["motor-control", "mecanum-wheels", "movement"],
+      "complexity": "simple",
+      "lineCount": 6
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_car_diagonal_forward_right",
+      "type": "function",
+      "name": "bsp_car_diagonal_forward_right",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Move robot diagonally forward-right using selective motor control",
+      "tags": ["motor-control", "mecanum-wheels", "movement"],
+      "complexity": "simple",
+      "lineCount": 6
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_get_distance",
+      "type": "function",
+      "name": "bsp_get_distance",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Read ultrasonic sensor distance measurement and return as centimeters",
+      "tags": ["sensor", "ultrasonic", "distance-measurement"],
+      "complexity": "simple",
+      "lineCount": 10
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_control_mode",
+      "type": "function",
+      "name": "bsp_control_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Handle IR remote control commands for basic motion control",
+      "tags": ["control", "ir-receiver"],
+      "complexity": "simple",
+      "lineCount": 24
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "type": "function",
+      "name": "bsp_gamepad_control_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Handle USB gamepad input for robot control with obstacle avoidance and Mecanum wheel support",
+      "tags": ["gamepad-control", "obstacle-avoidance", "sensor-fusion"],
+      "complexity": "moderate",
+      "lineCount": 50
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_ble_gamepad_control_mode",
+      "type": "function",
+      "name": "bsp_ble_gamepad_control_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Handle BLE gamepad input for robot control (placeholder, currently disabled)",
+      "tags": ["gamepad-control", "ble"],
+      "complexity": "simple",
+      "lineCount": 15
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_line_detect_mode",
+      "type": "function",
+      "name": "bsp_line_detect_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Line following mode with sensor-based directional control using IR data",
+      "tags": ["line-following", "ir-sensor"],
+      "complexity": "moderate",
+      "lineCount": 85
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "type": "function",
+      "name": "bsp_cling_to_obstacle_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Autonomous mode that maintains distance to obstacles using ultrasonic feedback",
+      "tags": ["obstacle-detection", "autonomous-mode", "sensor-feedback"],
+      "complexity": "moderate",
+      "lineCount": 20
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "type": "function",
+      "name": "bsp_detect_obstacle_mode",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Autonomous obstacle detection and avoidance mode with visual feedback via RGB LED",
+      "tags": ["obstacle-detection", "autonomous-mode", "rgb-led"],
+      "complexity": "moderate",
+      "lineCount": 18
+    },
+    {
+      "id": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "type": "function",
+      "name": "bsp_main",
+      "filePath": "src/bsp/bsp_main.cpp",
+      "summary": "Main control loop handling gamepad state, mode selection, button controls, and motor speed adjustment",
+      "tags": ["control-loop", "state-machine", "gamepad"],
+      "complexity": "complex",
+      "lineCount": 120
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/motor.h",
+      "type": "file",
+      "name": "motor.h",
+      "filePath": "src/bsp/bsp_motor/motor.h",
+      "summary": "Motor control interface with PWM configuration and direction control for DC motors",
+      "tags": ["motor-control", "pwm", "interface"],
+      "complexity": "simple",
+      "lineCount": 29
+    },
+    {
+      "id": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "class",
+      "name": "Motor",
+      "filePath": "src/bsp/bsp_motor/motor.h",
+      "summary": "Encapsulates DC motor control using dual PWM channels for forward and backward movement",
+      "tags": ["motor-control", "pwm", "dc-motor"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/motor.cpp",
+      "type": "file",
+      "name": "motor.cpp",
+      "filePath": "src/bsp/bsp_motor/motor.cpp",
+      "summary": "Implementation of Motor class using ESP32 LEDC PWM module for motor control",
+      "tags": ["motor-control", "pwm", "implementation"],
+      "complexity": "moderate",
+      "lineCount": 46
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/motor.cpp:Motor::initialize",
+      "type": "function",
+      "name": "Motor::initialize",
+      "filePath": "src/bsp/bsp_motor/motor.cpp",
+      "summary": "Configure PWM channels for motor control at 20kHz frequency",
+      "tags": ["pwm-setup", "initialization"],
+      "complexity": "simple",
+      "lineCount": 5
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/motor.cpp:Motor::set_output",
+      "type": "function",
+      "name": "Motor::set_output",
+      "filePath": "src/bsp/bsp_motor/motor.cpp",
+      "summary": "Set PWM output with bounds checking and clipping to valid range",
+      "tags": ["pwm-output", "bounds-checking"],
+      "complexity": "simple",
+      "lineCount": 12
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/motor.cpp:Motor::control",
+      "type": "function",
+      "name": "Motor::control",
+      "filePath": "src/bsp/bsp_motor/motor.cpp",
+      "summary": "Control motor direction and speed based on direction enum and pulse value",
+      "tags": ["motor-control", "direction-control"],
+      "complexity": "simple",
+      "lineCount": 16
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/pid.h",
+      "type": "file",
+      "name": "pid.h",
+      "filePath": "src/bsp/bsp_motor/pid.h",
+      "summary": "PID controller interface for speed feedback correction in motor control",
+      "tags": ["pid-control", "feedback-control", "interface"],
+      "complexity": "simple",
+      "lineCount": 22
+    },
+    {
+      "id": "class:src/bsp/bsp_motor/pid.h:PID",
+      "type": "class",
+      "name": "PID",
+      "filePath": "src/bsp/bsp_motor/pid.h",
+      "summary": "PID controller with tunable Kp, Ki, Kd parameters for closed-loop motor speed control",
+      "tags": ["pid-control", "feedback-control"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/pid.cpp",
+      "type": "file",
+      "name": "pid.cpp",
+      "filePath": "src/bsp/bsp_motor/pid.cpp",
+      "summary": "Implementation of PID computation algorithm with proportional, integral, and derivative terms",
+      "tags": ["pid-control", "implementation"],
+      "complexity": "simple",
+      "lineCount": 17
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/pid.cpp:PID::PID_Compute",
+      "type": "function",
+      "name": "PID::PID_Compute",
+      "filePath": "src/bsp/bsp_motor/pid.cpp",
+      "summary": "Calculate PID output with error tracking and output clamping to PWM range",
+      "tags": ["pid-algorithm", "feedback-control"],
+      "complexity": "simple",
+      "lineCount": 17
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/encoder.h",
+      "type": "file",
+      "name": "encoder.h",
+      "filePath": "src/bsp/bsp_motor/encoder.h",
+      "summary": "Quadrature encoder interface for measuring motor RPM and position feedback",
+      "tags": ["encoder", "sensor", "feedback"],
+      "complexity": "simple",
+      "lineCount": 23
+    },
+    {
+      "id": "class:src/bsp/bsp_motor/encoder.h:Encoder",
+      "type": "class",
+      "name": "Encoder",
+      "filePath": "src/bsp/bsp_motor/encoder.h",
+      "summary": "Quadrature encoder reader with interrupt-driven pulse counting and multiple attachment modes",
+      "tags": ["encoder", "interrupt-handling", "sensor"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_motor/encoder.cpp",
+      "type": "file",
+      "name": "encoder.cpp",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Implementation of quadrature encoder with interrupt handlers and mode-based pulse counting",
+      "tags": ["encoder", "interrupt-handling", "implementation"],
+      "complexity": "moderate",
+      "lineCount": 76
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::encoder_pulse",
+      "type": "function",
+      "name": "Encoder::encoder_pulse",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "ISR-safe pulse counter with mode-based counting strategy for quadrature decoding",
+      "tags": ["isr", "encoder-counting"],
+      "complexity": "moderate",
+      "lineCount": 21
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::initialize",
+      "type": "function",
+      "name": "Encoder::initialize",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Configure encoder input pins with internal pull-up resistors",
+      "tags": ["initialization", "gpio-setup"],
+      "complexity": "simple",
+      "lineCount": 4
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::attachSingle",
+      "type": "function",
+      "name": "Encoder::attachSingle",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Attach interrupt to single encoder pin with specified trigger mode",
+      "tags": ["interrupt-setup", "encoder"],
+      "complexity": "simple",
+      "lineCount": 7
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::attachHalf",
+      "type": "function",
+      "name": "Encoder::attachHalf",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Attach interrupt to single pin with CHANGE trigger for half-quadrature decoding",
+      "tags": ["interrupt-setup", "encoder"],
+      "complexity": "simple",
+      "lineCount": 7
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::attachFull",
+      "type": "function",
+      "name": "Encoder::attachFull",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Attach interrupts to both encoder pins for full quadrature decoding",
+      "tags": ["interrupt-setup", "encoder"],
+      "complexity": "simple",
+      "lineCount": 12
+    },
+    {
+      "id": "function:src/bsp/bsp_motor/encoder.cpp:Encoder::RPM",
+      "type": "function",
+      "name": "Encoder::RPM",
+      "filePath": "src/bsp/bsp_motor/encoder.cpp",
+      "summary": "Return current pulse count as RPM-like metric",
+      "tags": ["sensor-readout"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "file:src/bsp/bsp_gamepad/gamepad.h",
+      "type": "file",
+      "name": "gamepad.h",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.h",
+      "summary": "USB gamepad interface for reading analog joysticks and digital buttons from PS4-like controllers",
+      "tags": ["gamepad", "usb-host", "input-device"],
+      "complexity": "moderate",
+      "lineCount": 63
+    },
+    {
+      "id": "class:src/bsp/bsp_gamepad/gamepad.h:gamepad_key",
+      "type": "class",
+      "name": "gamepad_key",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.h",
+      "summary": "USB gamepad driver extending EspUsbHost with parsed joystick and button state",
+      "tags": ["gamepad", "usb-host", "input-device"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_gamepad/gamepad.cpp",
+      "type": "file",
+      "name": "gamepad.cpp",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.cpp",
+      "summary": "Implementation of USB gamepad driver with joystick parsing and button state tracking",
+      "tags": ["gamepad", "usb-host", "implementation"],
+      "complexity": "moderate",
+      "lineCount": 76
+    },
+    {
+      "id": "function:src/bsp/bsp_gamepad/gamepad.cpp:gamepad_key::Initialize",
+      "type": "function",
+      "name": "gamepad_key::Initialize",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.cpp",
+      "summary": "Initialize USB gamepad communication",
+      "tags": ["initialization", "gamepad"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/bsp/bsp_gamepad/gamepad.cpp:gamepad_key::start_transfer",
+      "type": "function",
+      "name": "gamepad_key::start_transfer",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.cpp",
+      "summary": "Process pending USB gamepad data transfers",
+      "tags": ["gamepad", "usb-communication"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/bsp/bsp_gamepad/gamepad.cpp:gamepad_key::onReceive",
+      "type": "function",
+      "name": "gamepad_key::onReceive",
+      "filePath": "src/bsp/bsp_gamepad/gamepad.cpp",
+      "summary": "USB interrupt callback to parse gamepad data and update global joystick/button state",
+      "tags": ["usb-interrupt", "gamepad-parsing"],
+      "complexity": "moderate",
+      "lineCount": 62
+    },
+    {
+      "id": "file:src/bsp/bsp_BLE_gamepad/BLE_gamepad.h",
+      "type": "file",
+      "name": "BLE_gamepad.h",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.h",
+      "summary": "BLE gamepad interface for wireless PS4 controller communication over Bluetooth",
+      "tags": ["gamepad", "ble", "wireless"],
+      "complexity": "moderate",
+      "lineCount": 33
+    },
+    {
+      "id": "file:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "type": "file",
+      "name": "BLE_gamepad.cpp",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "Implementation of BLE gamepad driver with PS4 controller discovery, bonding, and HID parsing",
+      "tags": ["gamepad", "ble", "hid-protocol"],
+      "complexity": "complex",
+      "lineCount": 175
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:notifyCallback",
+      "type": "function",
+      "name": "notifyCallback",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "BLE HID notify callback parsing PS4 controller data with D-pad recovery and axis reconstruction",
+      "tags": ["ble-callback", "hid-parsing"],
+      "complexity": "moderate",
+      "lineCount": 65
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:BLE_gamepad_initialize",
+      "type": "function",
+      "name": "BLE_gamepad_initialize",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "Initialize BLE device, security settings, and start scanning for PS4 gamepad",
+      "tags": ["initialization", "ble", "device-scan"],
+      "complexity": "moderate",
+      "lineCount": 19
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:MyClientCallback::onConnect",
+      "type": "function",
+      "name": "MyClientCallback::onConnect",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "BLE connection callback to log successful gamepad connection",
+      "tags": ["ble-callback", "connection"],
+      "complexity": "simple",
+      "lineCount": 3
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:MyClientCallback::onDisconnect",
+      "type": "function",
+      "name": "MyClientCallback::onDisconnect",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "BLE disconnection callback to restart device scan and turn off LED",
+      "tags": ["ble-callback", "disconnection"],
+      "complexity": "simple",
+      "lineCount": 4
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:connectToServer",
+      "type": "function",
+      "name": "connectToServer",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "Connect to BLE gamepad device, discover HID service, and register for notifications",
+      "tags": ["ble-connection", "service-discovery"],
+      "complexity": "moderate",
+      "lineCount": 40
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:MyAdvertisedDeviceCallbacks::onResult",
+      "type": "function",
+      "name": "MyAdvertisedDeviceCallbacks::onResult",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "BLE advertisement callback to detect and connect to BAC NAM gamepad device",
+      "tags": ["ble-callback", "device-discovery"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp:BLE_gamepad_getStart",
+      "type": "function",
+      "name": "BLE_gamepad_getStart",
+      "filePath": "src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "summary": "Initiate BLE gamepad connection when device is discovered",
+      "tags": ["ble-connection"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "file:src/bsp/bsp_periph_ob/bsp_periph.h",
+      "type": "file",
+      "name": "bsp_periph.h",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.h",
+      "summary": "Peripheral device interface for RGB LED, buzzer, servo, and IR receiver control",
+      "tags": ["peripheral", "rgb-led", "servo", "ir-receiver", "buzzer"],
+      "complexity": "moderate",
+      "lineCount": 65
+    },
+    {
+      "id": "class:src/bsp/bsp_periph_ob/bsp_periph.h:Peripheral",
+      "type": "class",
+      "name": "Peripheral",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.h",
+      "summary": "Interface for controlling RGB LED, servo motors, buzzer, and IR receiver over UART",
+      "tags": ["peripheral", "actuator", "sensor"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "type": "file",
+      "name": "bsp_periph.cpp",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Implementation of peripheral control over UART with protocol parsing and IR decoding",
+      "tags": ["peripheral", "uart-communication", "ir-decoding"],
+      "complexity": "moderate",
+      "lineCount": 161
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:periph_get_serial_data",
+      "type": "function",
+      "name": "periph_get_serial_data",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Read incoming UART data from serial port into buffer",
+      "tags": ["uart-communication"],
+      "complexity": "simple",
+      "lineCount": 10
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:IR_Decode17",
+      "type": "function",
+      "name": "IR_Decode17",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Decode 17-button IR remote control codes to ASCII characters",
+      "tags": ["ir-decoding"],
+      "complexity": "simple",
+      "lineCount": 56
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Periph_Initialize",
+      "type": "function",
+      "name": "Peripheral::Periph_Initialize",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Send peripheral initialization command over UART to slave device",
+      "tags": ["initialization", "uart-communication"],
+      "complexity": "simple",
+      "lineCount": 12
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Servo_SetAngle",
+      "type": "function",
+      "name": "Peripheral::Servo_SetAngle",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Send servo angle command with PWM pulse mapping (500-2500us) over UART",
+      "tags": ["servo-control", "uart-communication"],
+      "complexity": "simple",
+      "lineCount": 17
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::OutputControlRGB",
+      "type": "function",
+      "name": "Peripheral::OutputControlRGB",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Control RGB LED on/off state over UART",
+      "tags": ["rgb-led", "uart-communication"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::SetRGBColor",
+      "type": "function",
+      "name": "Peripheral::SetRGBColor",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Set RGB LED color using R, G, B value over UART",
+      "tags": ["rgb-led", "uart-communication"],
+      "complexity": "simple",
+      "lineCount": 10
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Buzzer_On",
+      "type": "function",
+      "name": "Peripheral::Buzzer_On",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Activate buzzer over UART communication",
+      "tags": ["buzzer", "uart-communication"],
+      "complexity": "simple",
+      "lineCount": 7
+    },
+    {
+      "id": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Get_IR_Code",
+      "type": "function",
+      "name": "Peripheral::Get_IR_Code",
+      "filePath": "src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "summary": "Read and decode incoming IR remote control data from UART",
+      "tags": ["ir-receiver", "uart-communication"],
+      "complexity": "moderate",
+      "lineCount": 19
+    },
+    {
+      "id": "file:src/bsp/bsp_master/master.h",
+      "type": "file",
+      "name": "master.h",
+      "filePath": "src/bsp/bsp_master/master.h",
+      "summary": "Master communication interface for I2C and UART protocols on ESP32",
+      "tags": ["communication", "i2c", "uart"],
+      "complexity": "moderate",
+      "lineCount": 22
+    },
+    {
+      "id": "class:src/bsp/bsp_master/master.h:Master",
+      "type": "class",
+      "name": "Master",
+      "filePath": "src/bsp/bsp_master/master.h",
+      "summary": "Communication abstraction layer for I2C and UART peripheral access",
+      "tags": ["communication", "i2c", "uart"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/bsp/bsp_master/master.cpp",
+      "type": "file",
+      "name": "master.cpp",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Implementation of I2C and UART communication drivers for ESP32",
+      "tags": ["communication", "i2c", "uart", "implementation"],
+      "complexity": "moderate",
+      "lineCount": 70
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::beginI2C",
+      "type": "function",
+      "name": "Master::beginI2C",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Initialize I2C interface with optional custom frequency",
+      "tags": ["i2c-initialization"],
+      "complexity": "simple",
+      "lineCount": 8
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::beginUART",
+      "type": "function",
+      "name": "Master::beginUART",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Initialize UART serial communication with specified pins and baud rate",
+      "tags": ["uart-initialization"],
+      "complexity": "simple",
+      "lineCount": 3
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::I2CrequestFrom",
+      "type": "function",
+      "name": "Master::I2CrequestFrom",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Request data from I2C slave device and read into buffer",
+      "tags": ["i2c-read"],
+      "complexity": "simple",
+      "lineCount": 9
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::I2CsendTo",
+      "type": "function",
+      "name": "Master::I2CsendTo",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Send data to I2C slave device with error checking",
+      "tags": ["i2c-write"],
+      "complexity": "simple",
+      "lineCount": 13
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::I2CsendStr",
+      "type": "function",
+      "name": "Master::I2CsendStr",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Send string data to I2C device with error checking",
+      "tags": ["i2c-write"],
+      "complexity": "simple",
+      "lineCount": 10
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::UARTavailable",
+      "type": "function",
+      "name": "Master::UARTavailable",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Check if data is available in UART receive buffer",
+      "tags": ["uart-read"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::UARTsend",
+      "type": "function",
+      "name": "Master::UARTsend",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Send data buffer over UART serial port",
+      "tags": ["uart-write"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "function:src/bsp/bsp_master/master.cpp:Master::UARTread",
+      "type": "function",
+      "name": "Master::UARTread",
+      "filePath": "src/bsp/bsp_master/master.cpp",
+      "summary": "Read single byte from UART receive buffer",
+      "tags": ["uart-read"],
+      "complexity": "simple",
+      "lineCount": 2
+    },
+    {
+      "id": "file:src/bsp/mode_config.h",
+      "type": "file",
+      "name": "mode_config.h",
+      "filePath": "src/bsp/mode_config.h",
+      "summary": "Configuration header defining robot operation modes for gamepad, BLE, IR, and autonomous control",
+      "tags": ["configuration", "mode-enum"],
+      "complexity": "simple",
+      "lineCount": 11
+    },
+    {
+      "id": "file:platformio.ini",
+      "type": "file",
+      "name": "platformio.ini",
+      "filePath": "platformio.ini",
+      "summary": "PlatformIO project configuration for ESP32 S3 build environment with library dependencies",
+      "tags": ["config", "build-configuration"],
+      "complexity": "simple",
+      "lineCount": 17
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/main.cpp",
+      "target": "file:src/bsp/bsp_main.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main.cpp:setup",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/main.cpp:loop",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_main.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_motor/motor.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_motor/pid.h",
+      "type": "imports",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_motor/encoder.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_gamepad/gamepad.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_periph_ob/bsp_periph.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/bsp_master/master.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_main.cpp",
+      "target": "file:src/bsp/mode_config.h",
+      "type": "imports",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "uses",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "target": "class:src/bsp/bsp_motor/encoder.h:Encoder",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "target": "class:src/bsp/bsp_gamepad/gamepad.h:gamepad_key",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "target": "class:src/bsp/bsp_periph_ob/bsp_periph.h:Peripheral",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_initialize",
+      "target": "class:src/bsp/bsp_master/master.h:Master",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:Task_PID_Compute",
+      "target": "class:src/bsp/bsp_motor/encoder.h:Encoder",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:Task_PID_Compute",
+      "target": "class:src/bsp/bsp_motor/pid.h:PID",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_move_forward",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_move_backward",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_stop",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_turn_left",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_turn_right",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_strafe_left",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_strafe_right",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_diagonal_forward_left",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_car_diagonal_forward_right",
+      "target": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_get_distance",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_forward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_backward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_stop",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_turn_left",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_turn_right",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_get_distance",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_forward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_backward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_stop",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_get_distance",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_forward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_move_backward",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_stop",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_car_turn_left",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "class:src/bsp/bsp_master/master.h:Master",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "class:src/bsp/bsp_gamepad/gamepad.h:gamepad_key",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_gamepad_control_mode",
+      "type": "calls",
+      "weight": 0.9
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_cling_to_obstacle_mode",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "function:src/bsp/bsp_main.cpp:bsp_detect_obstacle_mode",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_main.cpp:bsp_main",
+      "target": "class:src/bsp/bsp_periph_ob/bsp_periph.h:Peripheral",
+      "type": "uses",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_motor/motor.cpp",
+      "target": "file:src/bsp/bsp_motor/motor.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_motor/pid.cpp",
+      "target": "file:src/bsp/bsp_motor/pid.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_motor/encoder.cpp",
+      "target": "file:src/bsp/bsp_motor/encoder.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_gamepad/gamepad.cpp",
+      "target": "file:src/bsp/bsp_gamepad/gamepad.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_BLE_gamepad/BLE_gamepad.cpp",
+      "target": "file:src/bsp/bsp_BLE_gamepad/BLE_gamepad.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "target": "file:src/bsp/bsp_periph_ob/bsp_periph.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "target": "file:src/bsp/bsp_master/master.h",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Servo_SetAngle",
+      "target": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:IR_Decode17",
+      "type": "related",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:Peripheral::Get_IR_Code",
+      "target": "function:src/bsp/bsp_periph_ob/bsp_periph.cpp:IR_Decode17",
+      "type": "calls",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/bsp/bsp_master/master.cpp",
+      "target": "file:src/bsp/bsp_master/master.h",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "class:src/bsp/bsp_motor/motor.h:Motor",
+      "target": "file:src/bsp/bsp_motor/motor.cpp",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "class:src/bsp/bsp_motor/pid.h:PID",
+      "target": "file:src/bsp/bsp_motor/pid.cpp",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "class:src/bsp/bsp_motor/encoder.h:Encoder",
+      "target": "file:src/bsp/bsp_motor/encoder.cpp",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "class:src/bsp/bsp_gamepad/gamepad.h:gamepad_key",
+      "target": "file:src/bsp/bsp_gamepad/gamepad.cpp",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "class:src/bsp/bsp_periph_ob/bsp_periph.h:Peripheral",
+      "target": "file:src/bsp/bsp_periph_ob/bsp_periph.cpp",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "class:src/bsp/bsp_master/master.h:Master",
+      "target": "file:src/bsp/bsp_master/master.cpp",
+      "type": "contains",
+      "weight": 1.0
+    }
+  ]
+}

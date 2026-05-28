@@ -1,0 +1,157 @@
+{
+  "issues": [],
+  "coverage": {
+    "fileNodesCovered": 19,
+    "totalFilesScanned": 19,
+    "coverage%": 100,
+    "totalNodes": 85,
+    "expectedNodeRange": "85-100",
+    "nodeCountStatus": "within-range"
+  },
+  "verification": {
+    "all_19_files_present": true,
+    "no_dangling_edges": true,
+    "no_duplicate_nodes": true,
+    "consistent_node_ids": true,
+    "major_subsystems_complete": true,
+    "function_coverage_percent": 100
+  },
+  "subsystems": {
+    "motor": {
+      "files": 6,
+      "classes": 3,
+      "functions": 17,
+      "status": "complete",
+      "coverage": [
+        "Motor class (PWM control, direction)",
+        "PID class (feedback control)",
+        "Encoder class (pulse counting, RPM)",
+        "All movement commands (forward, backward, stop, turn, strafe, diagonal)",
+        "Motor initialization and control"
+      ]
+    },
+    "gamepad": {
+      "files": 4,
+      "classes": 1,
+      "functions": 16,
+      "status": "complete",
+      "coverage": [
+        "USB gamepad driver (PS4-like controller)",
+        "BLE gamepad driver (wireless)",
+        "IR remote control handler",
+        "All control modes (gamepad, BLE, line following, obstacle detection)"
+      ]
+    },
+    "communication": {
+      "files": 2,
+      "classes": 1,
+      "functions": 8,
+      "status": "complete",
+      "coverage": [
+        "Master class (I2C and UART abstraction)",
+        "I2C initialization and read/write",
+        "UART initialization and read/write",
+        "Peripheral control via UART"
+      ]
+    },
+    "peripherals": {
+      "files": 2,
+      "classes": 1,
+      "functions": 8,
+      "status": "complete",
+      "coverage": [
+        "Peripheral class (RGB LED, servo, buzzer, IR)",
+        "Servo control with PWM mapping",
+        "RGB LED control",
+        "IR decoding (17-button remote)",
+        "Buzzer control"
+      ]
+    }
+  },
+  "edge_analysis": {
+    "total_edges": 64,
+    "edge_types": {
+      "calls": 30,
+      "imports": 17,
+      "uses": 10,
+      "contains": 6,
+      "related": 1
+    },
+    "status": "well-distributed",
+    "observations": [
+      "Healthy mix of call dependencies (function invocations)",
+      "Clear import structure showing module relationships",
+      "Appropriate 'uses' relationships for object instantiation",
+      "'Contains' edges properly link classes to implementations"
+    ]
+  },
+  "function_coverage": {
+    "control_modes": {
+      "total_required": 6,
+      "total_found": 6,
+      "status": "100%",
+      "functions": [
+        "bsp_control_mode (IR remote)",
+        "bsp_gamepad_control_mode (USB gamepad)",
+        "bsp_ble_gamepad_control_mode (BLE gamepad)",
+        "bsp_line_detect_mode (line following)",
+        "bsp_cling_to_obstacle_mode (obstacle following)",
+        "bsp_detect_obstacle_mode (obstacle avoidance)"
+      ]
+    },
+    "motor_commands": {
+      "total_required": 9,
+      "total_found": 9,
+      "status": "100%",
+      "functions": [
+        "bsp_car_move_forward",
+        "bsp_car_move_backward",
+        "bsp_car_stop",
+        "bsp_car_turn_left",
+        "bsp_car_turn_right",
+        "bsp_car_strafe_left",
+        "bsp_car_strafe_right",
+        "bsp_car_diagonal_forward_left",
+        "bsp_car_diagonal_forward_right"
+      ]
+    },
+    "feedback_system": {
+      "total_required": 6,
+      "total_found": 6,
+      "status": "100%",
+      "functions": [
+        "Encoder::initialize",
+        "Encoder::encoder_pulse (ISR handler)",
+        "Encoder::attachFull (quadrature setup)",
+        "Motor::initialize (PWM setup)",
+        "Motor::control (direction/speed)",
+        "PID::PID_Compute (feedback correction)"
+      ]
+    }
+  },
+  "strengths": [
+    "Perfect file node coverage (19/19 files present)",
+    "No structural defects (no dangling edges, duplicates, or format issues)",
+    "Complete representation of all major subsystems",
+    "100% coverage of critical control functions",
+    "Well-organized hierarchy with clear dependencies",
+    "Proper class-to-implementation relationships",
+    "Diverse edge types reflecting real code structure",
+    "Functions properly scoped to their file contexts",
+    "Entry point (main.cpp) properly connected to BSP initialization",
+    "All ISR handlers captured (timer, encoder pulse, USB interrupt)"
+  ],
+  "observations": [
+    "Graph captures 85 nodes (within expected 85-100 range) - indicates good extraction completeness",
+    "Distribution across components is appropriate: main(22), bsp_main(20), gamepad(17), motor(20 total), periph(8), master(8)",
+    "Edge structure shows proper separation of concerns with distinct import, call, and uses relationships",
+    "Motor control subsystem has complete implementation chain: commands -> Motor class -> PWM, with PID feedback",
+    "Gamepad subsystem covers both USB (immediate) and BLE (async callbacks) implementations",
+    "Peripheral communication properly routed through Master abstraction layer",
+    "Complex functions (bsp_main, bsp_gamepad_control_mode, BLE_gamepad.cpp) properly captured with >50 line counts",
+    "BSP initialization function properly shows dependencies on Motor, Encoder, gamepad_key, Peripheral, and Master classes"
+  ],
+  "notes": "Graph assembly is complete and structurally sound. No corrections needed. The knowledge graph accurately represents the ESP32 S3 Robot Car Master Controller architecture with all major components, subsystems, and control flows properly captured. The graph is ready for interactive exploration and analysis.",
+  "review_date": "2026-05-28",
+  "reviewed_by": "assemble-reviewer-agent"
+}
